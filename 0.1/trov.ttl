@@ -7,6 +7,8 @@
   a owl:Ontology ;
   owl:versionIRI <https://w3id.org/trace/trov/0.1/> ;
   rdfs:comment "Vocabulary for describing Transparent Research Objects (TROs), the systems that produce them, and the transparency conditions under which they were created."@en ;
+  rdfs:comment "Like any RDF vocabulary, this file makes only positive statements about the terms it describes. It cannot say (using RDF) that no other terms belong to the TROV namespace, nor that the properties it gives a term are all of that term's properties. So it cannot by itself determine whether a document uses TROV terms correctly. That gap is why validation languages such as SHACL exist, and why TRACE has tro-checks (https://github.com/transparency-certified/tro-checks), which will use SHACL among its methods for checks that cannot be made from this file. For what the terms mean, see the TRACE Specification (https://transparency-certified.github.io/trace-specification/)."@en ;
+  rdfs:comment "For a numbered release of TROV, the trov.ttl published through w3id should be considered accurate, though not a complete description of the vocabulary. For a development version, marked draft in owl:versionInfo, trov.ttl should not be considered complete, and it may contradict what tro-checks expects and what the Specification says for that version; there, the expectations enforced by tro-checks are authoritative."@en ;
   rdfs:label "Transparent Research Object Vocabulary"@en ;
   owl:versionInfo "Version 0.1 (draft)" .
 
