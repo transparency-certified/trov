@@ -321,11 +321,6 @@ trov:CanEnsureInputDataIncludedInTROPackage a rdfs:Class ;
     rdfs:label "CanEnsureInputDataIncludedInTROPackage" ;
     rdfs:comment "The TRS can ensure that the TRO package contains all input data used by the computations the TRO describes." .
 
-trov:CanRequireInputDataExistsBeforeRun a rdfs:Class ;
-    rdfs:subClassOf trov:TRSCapability ;
-    rdfs:label "CanRequireInputDataExistsBeforeRun" ;
-    rdfs:comment "The TRS can require all input data exists prior to a TRP." .
-
 trov:CanRequireInputDataLocalBeforeRun a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanRequireInputDataLocalBeforeRun" ;
@@ -351,21 +346,6 @@ trov:CanRecordSoftwareEnvironment a rdfs:Class ;
     rdfs:label "CanRecordSoftwareEnvironment" ;
     rdfs:comment "The TRS can record a full description of the software environment code is run in." .
 
-trov:CanDetectInternetAccess a rdfs:Class ;
-    rdfs:subClassOf trov:TRSCapability ;
-    rdfs:label "CanDetectInternetAccess" ;
-    rdfs:comment "The TRS can detect Internet access during a TRP." .
-
-trov:CanEnforceInternetIsolation a rdfs:Class ;
-    rdfs:subClassOf trov:TRSCapability ;
-    rdfs:label "CanEnforceInternetIsolation" ;
-    rdfs:comment "The TRS can enforce Internet isolation during a TRP." .
-
-trov:CanPreventUserInteractionDuringRun a rdfs:Class ;
-    rdfs:subClassOf trov:TRSCapability ;
-    rdfs:label "CanPreventUserInteractionDuringRun" ;
-    rdfs:comment "The TRS can prevent user interaction during a TRP." .
-
 trov:CanEnforceCapabilitiesTechnically a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanEnforceCapabilitiesTechnically" ;
@@ -385,11 +365,66 @@ trov:InternetAccessRecording a rdfs:Class ;
     rdfs:label "InternetAccessRecording" ;
     rdfs:comment "All Internet accesses during the TRP were recorded." .
 
+trov:EnvironmentIsolation a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "EnvironmentIsolation" ;
+    rdfs:comment "The code could not access anything on the host computer outside the environment it was run in." .
+
+trov:NonInteractiveExecution a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "NonInteractiveExecution" ;
+    rdfs:comment "The TRP was conducted without author intervention." .
+
+trov:RequiredInputDataLocalBeforeRun a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "RequiredInputDataLocalBeforeRun" ;
+    rdfs:comment "All data used by the TRP was present on the TRS before the TRP started." .
+
+trov:SoftwareEnvironmentRecorded a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "SoftwareEnvironmentRecorded" ;
+    rdfs:comment "A full description of the software environment the code was run in was recorded." .
+
+trov:CapabilitiesTechnicallyEnforced a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "CapabilitiesTechnicallyEnforced" ;
+    rdfs:comment "The conditions claimed for the TRP were enforced by software or system configuration." .
+
 # =============================================================================
 # Predefined Values: TRO Attribute Types
 # =============================================================================
 
-trov:IncludesAllInputData a rdfs:Class ;
+trov:IdentifiesAllInputData a rdfs:Class ;
     rdfs:subClassOf trov:TROAttribute ;
-    rdfs:label "IncludesAllInputData" ;
-    rdfs:comment "The TRO composition includes all input data employed in creating the TRO." .
+    rdfs:label "IdentifiesAllInputData" ;
+    rdfs:comment "The TRO identifies all input data used by the computations it describes." .
+
+trov:InputDataPersistedAfterRun a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "InputDataPersistedAfterRun" ;
+    rdfs:comment "The TRS kept all input data for the computations described by the TRO after they finished." .
+
+trov:AllInputDataIncludedInTROPackage a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "AllInputDataIncludedInTROPackage" ;
+    rdfs:comment "The TRO package contains all input data used by the computations the TRO describes." .
+
+trov:OutputDataIncludedInTROPackage a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "OutputDataIncludedInTROPackage" ;
+    rdfs:comment "The TRO package contains all outputs of the computations the TRO describes." .
+
+trov:CodeIncludedInTROPackage a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "CodeIncludedInTROPackage" ;
+    rdfs:comment "The TRO package contains all code run by the computations the TRO describes, other than installed software." .
+
+trov:InputsExcluded a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "InputsExcluded" ;
+    rdfs:comment "Some input data used by the computations the TRO describes was excluded from the TRO package." .
+
+trov:OutputsExcluded a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "OutputsExcluded" ;
+    rdfs:comment "Some outputs of the computations the TRO describes were excluded from the TRO package." .
