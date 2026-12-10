@@ -289,17 +289,17 @@ trov:warrantedBy a rdf:Property ;
 trov:CanProvideInternetIsolation a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanProvideInternetIsolation" ;
-    rdfs:comment "The TRS can isolate computations from network access during a TRP." .
+    rdfs:comment "The TRS can prevent Internet access during a TRP." .
 
 trov:CanRecordInternetAccess a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanRecordInternetAccess" ;
-    rdfs:comment "The TRS can record all network accesses made during a TRP." .
+    rdfs:comment "The TRS can record all Internet accesses made during a TRP." .
 
 trov:CanIsolateEnvironment a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanIsolateEnvironment" ;
-    rdfs:comment "The TRS can prevent access to the host environment during a TRP (e.g., sandbox or container execution)." .
+    rdfs:comment "The TRS can prevent code from accessing anything on the host computer outside the environment it is run in." .
 
 trov:CanPreventAuthorIntervention a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
@@ -309,17 +309,17 @@ trov:CanPreventAuthorIntervention a rdfs:Class ;
 trov:CanExcludeInputs a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanExcludeInputs" ;
-    rdfs:comment "The TRS can exclude input data from a TRO produced during a TRP." .
+    rdfs:comment "The TRS can exclude input data from a TRO package." .
 
 trov:CanExcludeOutputs a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanExcludeOutputs" ;
-    rdfs:comment "The TRS can exclude output data from a TRO produced during a TRP." .
+    rdfs:comment "The TRS can exclude outputs from a TRO package." .
 
 trov:CanEnsureInputDataIncludedInTROPackage a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanEnsureInputDataIncludedInTROPackage" ;
-    rdfs:comment "The TRS can ensure all input data is included in the TRO package." .
+    rdfs:comment "The TRS can ensure that the TRO package contains all input data used by the computations the TRO describes." .
 
 trov:CanRequireInputDataExistsBeforeRun a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
@@ -329,27 +329,27 @@ trov:CanRequireInputDataExistsBeforeRun a rdfs:Class ;
 trov:CanRequireInputDataLocalBeforeRun a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanRequireInputDataLocalBeforeRun" ;
-    rdfs:comment "The TRS can require all input data is stored locally prior to a TRP." .
+    rdfs:comment "The TRS can require that all data used by a TRP is present on the TRS before the TRP starts." .
 
 trov:CanEnsureInputDataPersistsAfterRun a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanEnsureInputDataPersistsAfterRun" ;
-    rdfs:comment "The TRS can ensure all input data persists after a TRP." .
+    rdfs:comment "The TRS can keep all input data for the computations described by a TRO after they finish." .
 
 trov:CanEnsureOutputDataIncludedInTROPackage a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanEnsureOutputDataIncludedInTROPackage" ;
-    rdfs:comment "The TRS can ensure all output data is included in the TRO package." .
+    rdfs:comment "The TRS can ensure that the TRO package contains all outputs of the computations the TRO describes." .
 
 trov:CanEnsureCodeIncludedInTROPackage a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanEnsureCodeIncludedInTROPackage" ;
-    rdfs:comment "The TRS can ensure all custom code is included in the TRO package." .
+    rdfs:comment "The TRS can ensure that the TRO package contains all code run by the computations the TRO describes, other than installed software." .
 
 trov:CanRecordSoftwareEnvironment a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanRecordSoftwareEnvironment" ;
-    rdfs:comment "The TRS can record a full description of the software environment." .
+    rdfs:comment "The TRS can record a full description of the software environment code is run in." .
 
 trov:CanDetectInternetAccess a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
@@ -369,7 +369,7 @@ trov:CanPreventUserInteractionDuringRun a rdfs:Class ;
 trov:CanEnforceCapabilitiesTechnically a rdfs:Class ;
     rdfs:subClassOf trov:TRSCapability ;
     rdfs:label "CanEnforceCapabilitiesTechnically" ;
-    rdfs:comment "The TRS can enforce all of its declared capabilities through technical means (as opposed to policy-based enforcement)." .
+    rdfs:comment "The TRS can enforce all of its declared capabilities by software or system configuration." .
 
 # =============================================================================
 # Predefined Values: TRP Attribute Types
@@ -378,12 +378,12 @@ trov:CanEnforceCapabilitiesTechnically a rdfs:Class ;
 trov:InternetIsolation a rdfs:Class ;
     rdfs:subClassOf trov:TRPAttribute ;
     rdfs:label "InternetIsolation" ;
-    rdfs:comment "The TRP was conducted without network access." .
+    rdfs:comment "The TRP was conducted without Internet access." .
 
 trov:InternetAccessRecording a rdfs:Class ;
     rdfs:subClassOf trov:TRPAttribute ;
     rdfs:label "InternetAccessRecording" ;
-    rdfs:comment "All network accesses during the TRP were recorded." .
+    rdfs:comment "All Internet accesses during the TRP were recorded." .
 
 # =============================================================================
 # Predefined Values: TRO Attribute Types
