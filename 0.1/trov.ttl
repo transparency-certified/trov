@@ -192,6 +192,18 @@ trov:hasOperatingProcedure a rdf:Property ;
     rdfs:domain trov:TrustedResearchSystem ;
     rdfs:range trov:OperatingProcedure .
 
+trov:disclaimer a rdf:Property ;
+    rdfs:label "disclaimer" ;
+    rdfs:comment "What the TRS does not claim, as one string." ;
+    rdfs:domain trov:TrustedResearchSystem ;
+    rdfs:range rdfs:Literal .
+
+trov:limitation a rdf:Property ;
+    rdfs:label "limitation" ;
+    rdfs:comment "What the TRS does not enforce or record, one limitation per value." ;
+    rdfs:domain trov:TrustedResearchSystem ;
+    rdfs:range rdfs:Literal .
+
 # =============================================================================
 # Properties: TRP
 # =============================================================================
