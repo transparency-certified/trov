@@ -73,6 +73,10 @@ trov:ArtifactLocation a rdfs:Class ;
     rdfs:label "ArtifactLocation" ;
     rdfs:comment "The placement of a specific artifact within an arrangement. Links one artifact to one resource path." .
 
+trov:ArrangementBinding a rdfs:Class ;
+    rdfs:label "ArrangementBinding" ;
+    rdfs:comment "Binds an arrangement to a TRP that accessed or contributed to it, optionally at a particular path." .
+
 # =============================================================================
 # Classes: Warrant Chain — Attributes and Capabilities
 # =============================================================================
@@ -133,6 +137,12 @@ trov:vocabularyVersion a rdf:Property ;
     rdfs:comment "The TROV vocabulary version this declaration conforms to." ;
     rdfs:domain trov:TransparentResearchObject ;
     rdfs:range rdfs:Literal .
+
+trov:signingMechanism a rdf:Property ;
+    rdfs:label "signingMechanism" ;
+    rdfs:comment "The mechanism employed to sign the TRO declaration." ;
+    rdfs:domain trov:TransparentResearchObject ;
+    rdfs:range trov:SigningMechanism .
 
 trov:wasAssembledBy a rdf:Property ;
     rdfs:label "wasAssembledBy" ;
@@ -226,15 +236,15 @@ trov:wasConductedBy a rdf:Property ;
 
 trov:accessedArrangement a rdf:Property ;
     rdfs:label "accessedArrangement" ;
-    rdfs:comment "Links a TRP to an arrangement it read from." ;
+    rdfs:comment "Links a TRP to a binding of an arrangement it read from." ;
     rdfs:domain trov:TrustedResearchPerformance ;
-    rdfs:range trov:ArtifactArrangement .
+    rdfs:range trov:ArrangementBinding .
 
 trov:contributedToArrangement a rdf:Property ;
     rdfs:label "contributedToArrangement" ;
-    rdfs:comment "Links a TRP to an arrangement it wrote to." ;
+    rdfs:comment "Links a TRP to a binding of an arrangement it wrote to." ;
     rdfs:domain trov:TrustedResearchPerformance ;
-    rdfs:range trov:ArtifactArrangement .
+    rdfs:range trov:ArrangementBinding .
 
 trov:hasPerformanceAttribute a rdf:Property ;
     rdfs:label "hasPerformanceAttribute" ;
@@ -296,6 +306,11 @@ trov:hashValue a rdf:Property ;
     rdfs:comment "The computed hash value." ;
     rdfs:range rdfs:Literal .
 
+trov:hashKeyId a rdf:Property ;
+    rdfs:label "hashKeyId" ;
+    rdfs:comment "A name for the secret key used to compute a keyed hash." ;
+    rdfs:range rdfs:Literal .
+
 trov:mimeType a rdf:Property ;
     rdfs:label "mimeType" ;
     rdfs:comment "The MIME type of an artifact." ;
@@ -324,6 +339,18 @@ trov:path a rdf:Property ;
     rdfs:domain trov:ArtifactLocation ;
     rdfs:range rdfs:Literal .
 
+trov:arrangement a rdf:Property ;
+    rdfs:label "arrangement" ;
+    rdfs:comment "Links a binding to the arrangement it binds." ;
+    rdfs:domain trov:ArrangementBinding ;
+    rdfs:range trov:ArtifactArrangement .
+
+trov:boundTo a rdf:Property ;
+    rdfs:label "boundTo" ;
+    rdfs:comment "Where the arrangement was accessible to the TRP. Relative paths in the arrangement resolve against it." ;
+    rdfs:domain trov:ArrangementBinding ;
+    rdfs:range rdfs:Literal .
+
 # =============================================================================
 # Properties: Warrant Chain
 # =============================================================================
@@ -331,6 +358,22 @@ trov:path a rdf:Property ;
 trov:warrantedBy a rdf:Property ;
     rdfs:label "warrantedBy" ;
     rdfs:comment "Links a transparency attribute to the capability or attribute that warrants it." .
+
+# =============================================================================
+# Signing Mechanisms
+# =============================================================================
+
+trov:SigningMechanism a rdfs:Class ;
+    rdfs:label "SigningMechanism" ;
+    rdfs:comment "A way of signing a TRO declaration." .
+
+trov:GPGSigning a trov:SigningMechanism ;
+    rdfs:label "GPGSigning" ;
+    rdfs:comment "Signing with a GPG detached signature." .
+
+trov:X509CMSSigning a trov:SigningMechanism ;
+    rdfs:label "X509CMSSigning" ;
+    rdfs:comment "Signing with an X.509/CMS (PKCS #7) signature." .
 
 # =============================================================================
 # Predefined Values: TRS Capability Types
