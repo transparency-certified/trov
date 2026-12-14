@@ -106,6 +106,16 @@ trov:TROAttribute a rdfs:Class ;
     rdfs:comment "A transparency claim about a TRO as a whole, warranted by attributes of its constituent TRPs." ;
     rdfs:subClassOf trov:TREAttribute .
 
+trov:TRSCapabilityType a rdfs:Class ;
+    rdfs:label "TRSCapabilityType" ;
+    rdfs:comment "The superclass of the capability types a TRS defines itself. Retained in 0.1 for compatibility with existing TROs. To be removed in 0.2." ;
+    rdfs:subClassOf trov:TRSCapability .
+
+trov:TRPAttributeType a rdfs:Class ;
+    rdfs:label "TRPAttributeType" ;
+    rdfs:comment "The superclass of the performance attribute types a TRS defines itself. Retained in 0.1 for compatibility with existing TROs. To be removed in 0.2." ;
+    rdfs:subClassOf trov:TRPAttribute .
+
 # =============================================================================
 # Classes: Operating Procedures
 # =============================================================================
