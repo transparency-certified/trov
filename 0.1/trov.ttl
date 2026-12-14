@@ -107,6 +107,14 @@ trov:TROAttribute a rdfs:Class ;
     rdfs:subClassOf trov:TREAttribute .
 
 # =============================================================================
+# Classes: Operating Procedures
+# =============================================================================
+
+trov:OperatingProcedure a rdfs:Class ;
+    rdfs:label "OperatingProcedure" ;
+    rdfs:comment "A procedure a TRS declares, which a TRP can refer to as the procedure it followed." .
+
+# =============================================================================
 # Properties: TRO
 # =============================================================================
 
@@ -178,6 +186,12 @@ trov:customTerm a rdf:Property ;
     rdfs:comment "Declares a custom term that extends a TROV class." ;
     rdfs:domain trov:TrustedResearchSystem .
 
+trov:hasOperatingProcedure a rdf:Property ;
+    rdfs:label "hasOperatingProcedure" ;
+    rdfs:comment "Links a TRS to an operating procedure it declares." ;
+    rdfs:domain trov:TrustedResearchSystem ;
+    rdfs:range trov:OperatingProcedure .
+
 # =============================================================================
 # Properties: TRP
 # =============================================================================
@@ -215,6 +229,18 @@ trov:startedAtTime a rdf:Property ;
 trov:endedAtTime a rdf:Property ;
     rdfs:label "endedAtTime" ;
     rdfs:comment "When the performance ended." ;
+    rdfs:domain trov:TrustedResearchPerformance ;
+    rdfs:range rdfs:Literal .
+
+trov:procedure a rdf:Property ;
+    rdfs:label "procedure" ;
+    rdfs:comment "Links a TRP to the operating procedure it followed." ;
+    rdfs:domain trov:TrustedResearchPerformance ;
+    rdfs:range trov:OperatingProcedure .
+
+trov:command a rdf:Property ;
+    rdfs:label "command" ;
+    rdfs:comment "The command line the TRP ran, as one string." ;
     rdfs:domain trov:TrustedResearchPerformance ;
     rdfs:range rdfs:Literal .
 
