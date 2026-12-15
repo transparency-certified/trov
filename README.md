@@ -10,6 +10,7 @@ computational research results were produced as claimed.
 
 ## Links
 
+- **TROV 0.2:** https://w3id.org/trace/trov/0.2
 - **TROV 0.1:** https://w3id.org/trace/trov/0.1
 - **Pre-release:** https://w3id.org/trace/2023/05/trov
 - **Specification:** https://transparency-certified.github.io/trace-specification/docs/specifications.html

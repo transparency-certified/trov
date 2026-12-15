@@ -1,0 +1,523 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix trov: <https://w3id.org/trace/trov/0.2#> .
+
+<https://w3id.org/trace/trov/0.2/>
+  a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/trace/trov/0.2/> ;
+  rdfs:comment "Vocabulary for describing Transparent Research Objects (TROs), the systems that produce them, and the transparency conditions under which they were created."@en ;
+  rdfs:comment "Like any RDF vocabulary, this file makes only positive statements about the terms it describes. It cannot say (using RDF) that no other terms belong to the TROV namespace, nor that the properties it gives a term are all of that term's properties. So it cannot by itself determine whether a document uses TROV terms correctly. That gap is why validation languages such as SHACL exist, and why TRACE has tro-checks (https://github.com/transparency-certified/tro-checks), which will use SHACL among its methods for checks that cannot be made from this file. For what the terms mean, see the TRACE Specification (https://transparency-certified.github.io/trace-specification/)."@en ;
+  rdfs:comment "For a numbered release of TROV, the trov.ttl published through w3id should be considered accurate, though not a complete description of the vocabulary. For a development version, marked draft in owl:versionInfo, trov.ttl should not be considered complete, and it may contradict what tro-checks expects and what the Specification says for that version; there, the expectations enforced by tro-checks are authoritative."@en ;
+  rdfs:label "Transparent Research Object Vocabulary"@en ;
+  owl:versionInfo "Version 0.2 (draft)" .
+
+# =============================================================================
+# Classes: Core Entities
+# =============================================================================
+
+trov:TrustedResearchElement a rdfs:Class ;
+    rdfs:label "TrustedResearchElement" ;
+    rdfs:comment "Common base class for TRSs, TRPs, and TROs." .
+
+trov:TransparentResearchObject a rdfs:Class ;
+    rdfs:label "TransparentResearchObject" ;
+    rdfs:comment "A set of research artifacts produced by one or more TRPs and signed by the assembling TRS." ;
+    rdfs:subClassOf trov:TrustedResearchElement .
+
+trov:TrustedResearchSystem a rdfs:Class ;
+    rdfs:label "TrustedResearchSystem" ;
+    rdfs:comment "A system that performs TRPs and assembles TROs." ;
+    rdfs:subClassOf trov:TrustedResearchElement .
+
+trov:TrustedResearchPerformance a rdfs:Class ;
+    rdfs:label "TrustedResearchPerformance" ;
+    rdfs:comment "A supervised unit of work conducted by a TRS. The centerpiece of the TRACE conceptual model." ;
+    rdfs:subClassOf trov:TrustedResearchElement .
+
+trov:TimeStampingAuthority a rdfs:Class ;
+    rdfs:label "TimeStampingAuthority" ;
+    rdfs:comment "An RFC 3161 timestamping authority trusted by a TRS." ;
+    rdfs:subClassOf trov:TrustedResearchElement .
+
+# =============================================================================
+# Classes: Artifacts and Compositions
+# =============================================================================
+
+trov:ArtifactCollection a rdfs:Class ;
+    rdfs:label "ArtifactCollection" ;
+    rdfs:comment "Base class for collections of one or more artifacts." .
+
+trov:ArtifactComposition a rdfs:Class ;
+    rdfs:label "ArtifactComposition" ;
+    rdfs:comment "The set of all digital artifacts described by a TRO, identified by a composition fingerprint." ;
+    rdfs:subClassOf trov:ArtifactCollection .
+
+trov:ResearchArtifact a rdfs:Class ;
+    rdfs:label "ResearchArtifact" ;
+    rdfs:comment "A digital object (file, dataset, or bitstream) identified by a content hash." .
+
+trov:CompositionFingerprint a rdfs:Class ;
+    rdfs:label "CompositionFingerprint" ;
+    rdfs:comment "A hash computed over the sorted hashes of all artifacts in a composition." .
+
+# =============================================================================
+# Classes: Arrangements and Locations
+# =============================================================================
+
+trov:ArtifactArrangement a rdfs:Class ;
+    rdfs:label "ArtifactArrangement" ;
+    rdfs:comment "A named collection of artifact locations. Arrangements are linked to performances as inputs or outputs." .
+
+trov:ArtifactLocation a rdfs:Class ;
+    rdfs:label "ArtifactLocation" ;
+    rdfs:comment "The placement of a specific artifact within an arrangement. Links one artifact to one resource path." .
+
+trov:ArrangementBinding a rdfs:Class ;
+    rdfs:label "ArrangementBinding" ;
+    rdfs:comment "Binds an arrangement to a TRP that accessed or contributed to it, optionally at a particular path." .
+
+# =============================================================================
+# Classes: Warrant Chain — Attributes and Capabilities
+# =============================================================================
+
+trov:TREAttribute a rdfs:Class ;
+    rdfs:label "TREAttribute" ;
+    rdfs:comment "Base class for attributes of a TRS, TRP, or TRO." .
+
+trov:TRSAttribute a rdfs:Class ;
+    rdfs:label "TRSAttribute" ;
+    rdfs:comment "An attribute of a TRS." ;
+    rdfs:subClassOf trov:TREAttribute .
+
+trov:TRSCapability a rdfs:Class ;
+    rdfs:label "TRSCapability" ;
+    rdfs:comment "A declared ability of a TRS to enforce a specific transparency condition." ;
+    rdfs:subClassOf trov:TRSAttribute .
+
+trov:TRSPolicy a rdfs:Class ;
+    rdfs:label "TRSPolicy" ;
+    rdfs:comment "A TRS-level assertion about a capability. Under redesign — see TROV vocabulary documentation." ;
+    rdfs:subClassOf trov:TRSCapability .
+
+trov:TRPAttribute a rdfs:Class ;
+    rdfs:label "TRPAttribute" ;
+    rdfs:comment "A transparency claim about the conditions under which a specific TRP was conducted." ;
+    rdfs:subClassOf trov:TREAttribute .
+
+trov:TROAttribute a rdfs:Class ;
+    rdfs:label "TROAttribute" ;
+    rdfs:comment "A transparency claim about a TRO as a whole, warranted by attributes of its constituent TRPs." ;
+    rdfs:subClassOf trov:TREAttribute .
+
+trov:TRSCapabilityType a rdfs:Class ;
+    rdfs:label "TRSCapabilityType" ;
+    rdfs:comment "The superclass of the capability types a TRS defines itself. Retained in 0.2 for compatibility with existing TROs. To be removed in 0.3." ;
+    rdfs:subClassOf trov:TRSCapability .
+
+trov:TRPAttributeType a rdfs:Class ;
+    rdfs:label "TRPAttributeType" ;
+    rdfs:comment "The superclass of the performance attribute types a TRS defines itself. Retained in 0.2 for compatibility with existing TROs. To be removed in 0.3." ;
+    rdfs:subClassOf trov:TRPAttribute .
+
+# =============================================================================
+# Classes: Operating Procedures
+# =============================================================================
+
+trov:OperatingProcedure a rdfs:Class ;
+    rdfs:label "OperatingProcedure" ;
+    rdfs:comment "A procedure a TRS declares, which a TRP can refer to as the procedure it followed." .
+
+# =============================================================================
+# Properties: TRO
+# =============================================================================
+
+trov:vocabularyVersion a rdf:Property ;
+    rdfs:label "vocabularyVersion" ;
+    rdfs:comment "The TROV vocabulary version this declaration conforms to." ;
+    rdfs:domain trov:TransparentResearchObject ;
+    rdfs:range rdfs:Literal .
+
+trov:signingMechanism a rdf:Property ;
+    rdfs:label "signingMechanism" ;
+    rdfs:comment "The mechanism employed to sign the TRO declaration." ;
+    rdfs:domain trov:TransparentResearchObject ;
+    rdfs:range trov:SigningMechanism .
+
+trov:wasAssembledBy a rdf:Property ;
+    rdfs:label "wasAssembledBy" ;
+    rdfs:comment "Links a TRO to the TRS that produced and signed it." ;
+    rdfs:domain trov:TransparentResearchObject ;
+    rdfs:range trov:TrustedResearchSystem .
+
+trov:createdWith a rdf:Property ;
+    rdfs:label "createdWith" ;
+    rdfs:comment "Software tool that generated this TRO declaration (optional)." ;
+    rdfs:domain trov:TransparentResearchObject .
+
+trov:wasTimestampedBy a rdf:Property ;
+    rdfs:label "wasTimestampedBy" ;
+    rdfs:comment "Links a TRO to a TSA that timestamped the TRS signature." ;
+    rdfs:domain trov:TransparentResearchObject ;
+    rdfs:range trov:TimeStampingAuthority .
+
+trov:hasComposition a rdf:Property ;
+    rdfs:label "hasComposition" ;
+    rdfs:comment "Links a TRO to the composition of artifacts it describes." ;
+    rdfs:domain trov:TransparentResearchObject ;
+    rdfs:range trov:ArtifactComposition .
+
+trov:hasArrangement a rdf:Property ;
+    rdfs:label "hasArrangement" ;
+    rdfs:comment "Links a TRO to an artifact arrangement it describes." ;
+    rdfs:domain trov:TransparentResearchObject ;
+    rdfs:range trov:ArtifactArrangement .
+
+trov:hasPerformance a rdf:Property ;
+    rdfs:label "hasPerformance" ;
+    rdfs:comment "Links a TRO to a TRP it describes." ;
+    rdfs:domain trov:TransparentResearchObject ;
+    rdfs:range trov:TrustedResearchPerformance .
+
+trov:hasAttribute a rdf:Property ;
+    rdfs:label "hasAttribute" ;
+    rdfs:comment "Links a TRO to a transparency attribute asserted for it." ;
+    rdfs:domain trov:TransparentResearchObject ;
+    rdfs:range trov:TROAttribute .
+
+# =============================================================================
+# Properties: TRS
+# =============================================================================
+
+trov:hasCapability a rdf:Property ;
+    rdfs:label "hasCapability" ;
+    rdfs:comment "Links a TRS to a capability it declares." ;
+    rdfs:domain trov:TrustedResearchSystem ;
+    rdfs:range trov:TRSCapability .
+
+trov:publicKey a rdf:Property ;
+    rdfs:label "publicKey" ;
+    rdfs:comment "The TRS's public key. Required for GPG signing. Not needed for X.509/CMS." ;
+    rdfs:domain trov:TrustedResearchSystem ;
+    rdfs:range rdfs:Literal .
+
+trov:customTerm a rdf:Property ;
+    rdfs:label "customTerm" ;
+    rdfs:comment "Declares a custom term that extends a TROV class." ;
+    rdfs:domain trov:TrustedResearchSystem .
+
+trov:hasOperatingProcedure a rdf:Property ;
+    rdfs:label "hasOperatingProcedure" ;
+    rdfs:comment "Links a TRS to an operating procedure it declares." ;
+    rdfs:domain trov:TrustedResearchSystem ;
+    rdfs:range trov:OperatingProcedure .
+
+trov:disclaimer a rdf:Property ;
+    rdfs:label "disclaimer" ;
+    rdfs:comment "What the TRS does not claim, as one string." ;
+    rdfs:domain trov:TrustedResearchSystem ;
+    rdfs:range rdfs:Literal .
+
+trov:limitation a rdf:Property ;
+    rdfs:label "limitation" ;
+    rdfs:comment "What the TRS does not enforce or record, one limitation per value." ;
+    rdfs:domain trov:TrustedResearchSystem ;
+    rdfs:range rdfs:Literal .
+
+# =============================================================================
+# Properties: TRP
+# =============================================================================
+
+trov:wasConductedBy a rdf:Property ;
+    rdfs:label "wasConductedBy" ;
+    rdfs:comment "Links a TRP to the TRS that conducted it." ;
+    rdfs:domain trov:TrustedResearchPerformance ;
+    rdfs:range trov:TrustedResearchSystem .
+
+trov:accessedArrangement a rdf:Property ;
+    rdfs:label "accessedArrangement" ;
+    rdfs:comment "Links a TRP to a binding of an arrangement it read from." ;
+    rdfs:domain trov:TrustedResearchPerformance ;
+    rdfs:range trov:ArrangementBinding .
+
+trov:contributedToArrangement a rdf:Property ;
+    rdfs:label "contributedToArrangement" ;
+    rdfs:comment "Links a TRP to a binding of an arrangement it wrote to." ;
+    rdfs:domain trov:TrustedResearchPerformance ;
+    rdfs:range trov:ArrangementBinding .
+
+trov:hasPerformanceAttribute a rdf:Property ;
+    rdfs:label "hasPerformanceAttribute" ;
+    rdfs:comment "Links a TRP to a transparency attribute claimed for it." ;
+    rdfs:domain trov:TrustedResearchPerformance ;
+    rdfs:range trov:TRPAttribute .
+
+trov:startedAtTime a rdf:Property ;
+    rdfs:label "startedAtTime" ;
+    rdfs:comment "When the performance began." ;
+    rdfs:domain trov:TrustedResearchPerformance ;
+    rdfs:range rdfs:Literal .
+
+trov:endedAtTime a rdf:Property ;
+    rdfs:label "endedAtTime" ;
+    rdfs:comment "When the performance ended." ;
+    rdfs:domain trov:TrustedResearchPerformance ;
+    rdfs:range rdfs:Literal .
+
+trov:procedure a rdf:Property ;
+    rdfs:label "procedure" ;
+    rdfs:comment "Links a TRP to the operating procedure it followed." ;
+    rdfs:domain trov:TrustedResearchPerformance ;
+    rdfs:range trov:OperatingProcedure .
+
+trov:command a rdf:Property ;
+    rdfs:label "command" ;
+    rdfs:comment "The command line the TRP ran, as one string." ;
+    rdfs:domain trov:TrustedResearchPerformance ;
+    rdfs:range rdfs:Literal .
+
+# =============================================================================
+# Properties: Composition and Artifact
+# =============================================================================
+
+trov:hasArtifact a rdf:Property ;
+    rdfs:label "hasArtifact" ;
+    rdfs:comment "Links a composition to an artifact it contains." ;
+    rdfs:domain trov:ArtifactComposition ;
+    rdfs:range trov:ResearchArtifact .
+
+trov:hasFingerprint a rdf:Property ;
+    rdfs:label "hasFingerprint" ;
+    rdfs:comment "Links a composition to its fingerprint." ;
+    rdfs:domain trov:ArtifactComposition ;
+    rdfs:range trov:CompositionFingerprint .
+
+trov:hash a rdf:Property ;
+    rdfs:label "hash" ;
+    rdfs:comment "One or more hashes of an artifact's contents or of a composition's sorted artifact hash values." .
+
+trov:hashAlgorithm a rdf:Property ;
+    rdfs:label "hashAlgorithm" ;
+    rdfs:comment "The algorithm used to compute the hash (e.g. sha256, hmac-sha256)." ;
+    rdfs:range rdfs:Literal .
+
+trov:hashValue a rdf:Property ;
+    rdfs:label "hashValue" ;
+    rdfs:comment "The computed hash value." ;
+    rdfs:range rdfs:Literal .
+
+trov:hashKeyId a rdf:Property ;
+    rdfs:label "hashKeyId" ;
+    rdfs:comment "A name for the secret key used to compute a keyed hash." ;
+    rdfs:range rdfs:Literal .
+
+trov:mimeType a rdf:Property ;
+    rdfs:label "mimeType" ;
+    rdfs:comment "The MIME type of an artifact." ;
+    rdfs:domain trov:ResearchArtifact ;
+    rdfs:range rdfs:Literal .
+
+# =============================================================================
+# Properties: Arrangement and Location
+# =============================================================================
+
+trov:hasArtifactLocation a rdf:Property ;
+    rdfs:label "hasArtifactLocation" ;
+    rdfs:comment "Links an arrangement to one of its artifact locations." ;
+    rdfs:domain trov:ArtifactArrangement ;
+    rdfs:range trov:ArtifactLocation .
+
+trov:artifact a rdf:Property ;
+    rdfs:label "artifact" ;
+    rdfs:comment "Links a location to the artifact placed there." ;
+    rdfs:domain trov:ArtifactLocation ;
+    rdfs:range trov:ResearchArtifact .
+
+trov:path a rdf:Property ;
+    rdfs:label "path" ;
+    rdfs:comment "The resource path for the artifact within this arrangement." ;
+    rdfs:domain trov:ArtifactLocation ;
+    rdfs:range rdfs:Literal .
+
+trov:arrangement a rdf:Property ;
+    rdfs:label "arrangement" ;
+    rdfs:comment "Links a binding to the arrangement it binds." ;
+    rdfs:domain trov:ArrangementBinding ;
+    rdfs:range trov:ArtifactArrangement .
+
+trov:boundTo a rdf:Property ;
+    rdfs:label "boundTo" ;
+    rdfs:comment "Where the arrangement was accessible to the TRP. Relative paths in the arrangement resolve against it." ;
+    rdfs:domain trov:ArrangementBinding ;
+    rdfs:range rdfs:Literal .
+
+# =============================================================================
+# Properties: Warrant Chain
+# =============================================================================
+
+trov:warrantedBy a rdf:Property ;
+    rdfs:label "warrantedBy" ;
+    rdfs:comment "Links a transparency attribute to the capability or attribute that warrants it." .
+
+# =============================================================================
+# Signing Mechanisms
+# =============================================================================
+
+trov:SigningMechanism a rdfs:Class ;
+    rdfs:label "SigningMechanism" ;
+    rdfs:comment "A way of signing a TRO declaration." .
+
+trov:GPGSigning a trov:SigningMechanism ;
+    rdfs:label "GPGSigning" ;
+    rdfs:comment "Signing with a GPG detached signature." .
+
+trov:X509CMSSigning a trov:SigningMechanism ;
+    rdfs:label "X509CMSSigning" ;
+    rdfs:comment "Signing with an X.509/CMS (PKCS #7) signature." .
+
+# =============================================================================
+# Predefined Values: TRS Capability Types
+# =============================================================================
+
+trov:CanProvideInternetIsolation a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanProvideInternetIsolation" ;
+    rdfs:comment "The TRS can prevent Internet access during a TRP." .
+
+trov:CanRecordInternetAccess a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanRecordInternetAccess" ;
+    rdfs:comment "The TRS can record all Internet accesses made during a TRP." .
+
+trov:CanIsolateEnvironment a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanIsolateEnvironment" ;
+    rdfs:comment "The TRS can prevent code from accessing anything on the host computer outside the environment it is run in." .
+
+trov:CanPreventAuthorIntervention a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanPreventAuthorIntervention" ;
+    rdfs:comment "The TRS can prevent author intervention during a TRP (e.g., fully automated execution)." .
+
+trov:CanExcludeInputs a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanExcludeInputs" ;
+    rdfs:comment "The TRS can exclude input data from a TRO package." .
+
+trov:CanExcludeOutputs a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanExcludeOutputs" ;
+    rdfs:comment "The TRS can exclude outputs from a TRO package." .
+
+trov:CanEnsureInputDataIncludedInTROPackage a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanEnsureInputDataIncludedInTROPackage" ;
+    rdfs:comment "The TRS can ensure that the TRO package contains all input data used by the computations the TRO describes." .
+
+trov:CanRequireInputDataLocalBeforeRun a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanRequireInputDataLocalBeforeRun" ;
+    rdfs:comment "The TRS can require that all data used by a TRP is present on the TRS before the TRP starts." .
+
+trov:CanEnsureInputDataPersistsAfterRun a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanEnsureInputDataPersistsAfterRun" ;
+    rdfs:comment "The TRS can keep all input data for the computations described by a TRO after they finish." .
+
+trov:CanEnsureOutputDataIncludedInTROPackage a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanEnsureOutputDataIncludedInTROPackage" ;
+    rdfs:comment "The TRS can ensure that the TRO package contains all outputs of the computations the TRO describes." .
+
+trov:CanEnsureCodeIncludedInTROPackage a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanEnsureCodeIncludedInTROPackage" ;
+    rdfs:comment "The TRS can ensure that the TRO package contains all code run by the computations the TRO describes, other than installed software." .
+
+trov:CanRecordSoftwareEnvironment a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanRecordSoftwareEnvironment" ;
+    rdfs:comment "The TRS can record a full description of the software environment code is run in." .
+
+trov:CanEnforceCapabilitiesTechnically a rdfs:Class ;
+    rdfs:subClassOf trov:TRSCapability ;
+    rdfs:label "CanEnforceCapabilitiesTechnically" ;
+    rdfs:comment "The TRS can enforce all of its declared capabilities by software or system configuration." .
+
+# =============================================================================
+# Predefined Values: TRP Attribute Types
+# =============================================================================
+
+trov:InternetIsolation a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "InternetIsolation" ;
+    rdfs:comment "The TRP was conducted without Internet access." .
+
+trov:InternetAccessRecording a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "InternetAccessRecording" ;
+    rdfs:comment "All Internet accesses during the TRP were recorded." .
+
+trov:EnvironmentIsolation a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "EnvironmentIsolation" ;
+    rdfs:comment "The code could not access anything on the host computer outside the environment it was run in." .
+
+trov:NonInteractiveExecution a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "NonInteractiveExecution" ;
+    rdfs:comment "The TRP was conducted without author intervention." .
+
+trov:RequiredInputDataLocalBeforeRun a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "RequiredInputDataLocalBeforeRun" ;
+    rdfs:comment "All data used by the TRP was present on the TRS before the TRP started." .
+
+trov:SoftwareEnvironmentRecorded a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "SoftwareEnvironmentRecorded" ;
+    rdfs:comment "A full description of the software environment the code was run in was recorded." .
+
+trov:CapabilitiesTechnicallyEnforced a rdfs:Class ;
+    rdfs:subClassOf trov:TRPAttribute ;
+    rdfs:label "CapabilitiesTechnicallyEnforced" ;
+    rdfs:comment "The conditions claimed for the TRP were enforced by software or system configuration." .
+
+# =============================================================================
+# Predefined Values: TRO Attribute Types
+# =============================================================================
+
+trov:IdentifiesAllInputData a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "IdentifiesAllInputData" ;
+    rdfs:comment "The TRO identifies all input data used by the computations it describes." .
+
+trov:InputDataPersistedAfterRun a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "InputDataPersistedAfterRun" ;
+    rdfs:comment "The TRS kept all input data for the computations described by the TRO after they finished." .
+
+trov:AllInputDataIncludedInTROPackage a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "AllInputDataIncludedInTROPackage" ;
+    rdfs:comment "The TRO package contains all input data used by the computations the TRO describes." .
+
+trov:OutputDataIncludedInTROPackage a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "OutputDataIncludedInTROPackage" ;
+    rdfs:comment "The TRO package contains all outputs of the computations the TRO describes." .
+
+trov:CodeIncludedInTROPackage a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "CodeIncludedInTROPackage" ;
+    rdfs:comment "The TRO package contains all code run by the computations the TRO describes, other than installed software." .
+
+trov:InputsExcluded a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "InputsExcluded" ;
+    rdfs:comment "Some input data used by the computations the TRO describes was excluded from the TRO package." .
+
+trov:OutputsExcluded a rdfs:Class ;
+    rdfs:subClassOf trov:TROAttribute ;
+    rdfs:label "OutputsExcluded" ;
+    rdfs:comment "Some outputs of the computations the TRO describes were excluded from the TRO package." .

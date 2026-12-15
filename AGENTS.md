@@ -1,7 +1,7 @@
 # Agents working with TROV
 
 This repository holds the RDF files for TROV, the Transparent Research Object
-Vocabulary: `0.1/trov.ttl` and `prerelease/trov.ttl`. They are published at
+Vocabulary: `0.2/trov.ttl`, `0.1/trov.ttl` and `prerelease/trov.ttl`. They are published at
 https://w3id.org/trace/trov/ through trace-vocabularies.
 
 ## What these files can and cannot tell you
