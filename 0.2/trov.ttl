@@ -95,11 +95,6 @@ trov:TRSCapability a rdfs:Class ;
     rdfs:comment "A declared ability of a TRS to enforce a specific transparency condition." ;
     rdfs:subClassOf trov:TRSAttribute .
 
-trov:TRSPolicy a rdfs:Class ;
-    rdfs:label "TRSPolicy" ;
-    rdfs:comment "A TRS-level assertion about a capability. Under redesign — see TROV vocabulary documentation." ;
-    rdfs:subClassOf trov:TRSCapability .
-
 trov:TRPAttribute a rdfs:Class ;
     rdfs:label "TRPAttribute" ;
     rdfs:comment "A transparency claim about the conditions under which a specific TRP was conducted." ;
